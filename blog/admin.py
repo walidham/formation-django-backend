@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Categorie, Article
+from .models import Categorie, Article, Etiquette
 
 # Register your models here.
 @admin.register(Categorie)
@@ -14,3 +14,8 @@ class ArticleAdmin(admin.ModelAdmin):
     list_filter = ("statut", "categorie")
     search_fields = ("titre", "contenu")
     prepopulated_fields = {"slug": ("titre",)}
+
+@admin.register(Etiquette)
+class EtiquetteAdmin(admin.ModelAdmin):
+    list_display = ("nom", "slug")
+    prepopulated_fields = {"slug": ("nom",)}
