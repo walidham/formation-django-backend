@@ -1,0 +1,11 @@
+<article class="carte-produit">
+    {% if produit.image %}
+        <img src="{{ produit.image.url }}" alt="{{ produit.nom }}">
+    {% else %}
+        <div class="sans-image" aria-hidden="true">{{ produit.nom|slice:":1" }}</div>
+    {% endif %}
+    <h3><a href="{{ produit.get_absolute_url }}">{{ produit.nom }}</a></h3>
+    <p class="meta">{{ produit.categorie.nom }}</p>
+    <p class="prix">{{ produit.prix|floatformat:3 }} DT</p>
+    {% if produit.en_stock %}<span class="stock ok">En stock</span>{% else %}<span class="stock ko">Rupture</span>{% endif %}
+</article>

@@ -1,0 +1,9 @@
+<article class="carte">
+    <h2><a href="{{ article.get_absolute_url }}">{{ article.titre }}</a></h2>
+    <p class="meta">
+        <a href="{{ article.categorie.get_absolute_url }}">{{ article.categorie.nom }}</a>
+        · {{ article.date_publication|date:"d/m/Y" }} · par {{ article.auteur }}
+    </p>
+    <p>{{ article.contenu|truncatewords:30 }}</p>
+    <a href="{{ article.get_absolute_url }}">Lire la suite &rarr;</a>
+</article>

@@ -1,0 +1,14 @@
+<header class="entete">
+    <div class="conteneur entete-contenu">
+        <a class="logo" href="{% url 'liste' %}">Mon blog</a>
+        <nav class="menu" aria-label="Navigation principale">
+            <a href="{% url 'liste' %}">Articles</a>
+            <a href="{% url 'a_propos' %}">À propos</a>
+
+        </nav>
+        <form class="recherche" method="get" action="">
+            <input type="search" name="q" placeholder="Rechercher un article" aria-label="Rechercher un article">
+            <button type="submit">OK</button>
+        </form>
+    </div>
+</header>

@@ -1,0 +1,15 @@
+<section class="bloc">
+    <h2>Catégories</h2>
+    <ul>
+    {% for c in menu_categories %}
+        <li><a href="{{ c.get_absolute_url }}">{{ c.nom }}</a> <span class="compteur">{{ c.nb }}</span></li>
+    {% empty %}
+        <li>Aucune catégorie.</li>
+    {% endfor %}
+    </ul>
+</section>
+<section class="bloc">
+    <h2>Boutique</h2>
+    <p>Découvrez les produits présentés dans nos articles.</p>
+    <a class="bouton" href="{% url 'catalogue:liste' %}">Voir les produits</a>
+</section>

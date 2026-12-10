@@ -1,0 +1,16 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>{% block titre %}Mon blog{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    {% include "partials/menu.html" %}
+    <main>
+        {% block contenu %}{% endblock %}
+    </main>
+    <footer>© Mon blog</footer>
+</body>
+</html>
