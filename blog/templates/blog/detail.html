@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ article.titre }}</title>
+</head>
+<body>
+    <h1>{{ article.titre }}</h1>
+    <p><strong>Auteur :</strong> {{ article.auteur }}</p>
+    <p><strong>Date de publication :</strong> {{ article.date_publication }}</p>
+    {% if article.image %}
+        <img src="{{ article.image.url }}" alt="Image de l'article">
+    {% endif %}
+    <div>
+        {{ article.contenu|linebreaks }}
+    </div>
+</body>
+</html>
