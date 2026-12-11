@@ -1,8 +1,10 @@
-from django.shortcuts import render, get_object_or_404, Http404
+from django.shortcuts import render, get_object_or_404, Http404, redirect
+from django.contrib import messages
 from django.views.generic import ListView, DetailView, TemplateView
 from django.http import JsonResponse
 from .models import Article, Categorie
- 
+from .forms import ContactForm, ArticleForm
+
 def accueil(request):
     contexte = {"titre": "Bienvenue sur mon blog", "auteur": "Équipe pédagogique"}
     return render(request, "blog/accueil.html", contexte)
@@ -51,3 +53,39 @@ def articles_par_categorie (request, slug):
 
 class AProposView(TemplateView):
     template_name = "blog/a_propos.html"
+
+
+def recherche(request):
+    q = request.GET.get("q", "").strip()
+    resultats = []
+    if q:
+        resultats = Article.objects.filter(
+            statut=Article.Statut.PUBLIE, titre__icontains=q
+        )
+    return render(request, "blog/recherche.html", {"q": q, "resultats": resultats})
+
+
+def contact(request):
+    if request.method == "POST":
+        form = ContactForm(request.POST)       # formulaire "lié" aux données
+        if form.is_valid():
+            donnees = form.cleaned_data        # données validées et nettoyées
+            # ... traitement : envoi d'e-mail, enregistrement ...
+            messages.success(request, "Votre message a bien été envoyé.")
+            return redirect("blog:contact")    # Post / Redirect / Get
+    else:
+        form = ContactForm()                   # formulaire vide
+    return render(request, "blog/contact.html", {"form": form})
+
+
+def add_articles(request):
+    if request.method == "POST":
+        form = ArticleForm(request.POST)
+        if form.is_valid():
+            article = form.save()         # enregistre en base
+            return redirect("blog:detail", slug=article.slug)
+    else:
+        form = ArticleForm()            # formulaire vide
+    
+    return render(request, "blog/add_articles.html", {"form": form})
+

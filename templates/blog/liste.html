@@ -6,7 +6,7 @@
     <h1>Tous les articles</h1>
     {% for article in articles %}
         <article>
-            <h2><a href="{% url 'detail' article.slug %}">{{ article.titre }}</a></h2>
+            <h2><a href="{% url 'blog:detail' article.slug %}">{{ article.titre }}</a></h2>
             <p>{{ article.contenu|truncatewords:30 }}</p>
         </article>
     {% empty %}

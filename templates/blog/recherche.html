@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block contenu %}
+<h1>Rechercher un article</h1>
+ 
+<form method="get" action="{% url 'blog:recherche' %}">
+    <input type="text" name="q" value="{{ q }}" placeholder="Mot-clé">
+    <button type="submit">Rechercher</button>
+</form>
+ 
+{% if q %}
+    <h2>{{ resultats|length }} résultat{{ resultats|length|pluralize }} pour « {{ q }} »</h2>
+    <ul>
+    {% for a in resultats %}
+        <li><a href="{% url 'blog:detail' a.slug %}">{{ a.titre }}</a></li>
+    {% empty %}
+        <li>Aucun résultat.</li>
+    {% endfor %}
+    </ul>
+{% endif %}
+{% endblock %}
