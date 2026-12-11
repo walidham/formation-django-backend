@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+ 
+{% block titre %}Produits{% endblock %}
+ 
+{% block contenu %}
+    <h1>Tous les produits</h1>
+    {% for produit in produits %}
+        <article>
+            <h2><a href="">{{ produit.nom }}</a></h2>
+            <p>{{ produit.description|truncatewords:30 }}</p>
+        </article>
+    {% empty %}
+        <p>Aucun produit disponible.</p>
+    {% endfor %}
+{% endblock %}
